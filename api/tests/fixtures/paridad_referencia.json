@@ -1,0 +1,63 @@
+{
+  "attendance": {
+    "shift": "3",
+    "retry_events": 0,
+    "cells": [
+      "5",
+      "E5",
+      "CAP",
+      "AJ"
+    ]
+  },
+  "matrix": {
+    "ratings": [
+      [
+        "410000",
+        5,
+        3
+      ],
+      [
+        "410001",
+        5,
+        2
+      ]
+    ],
+    "carryover_count": 2,
+    "carried_rating": 3,
+    "coverage": true
+  },
+  "goals": {
+    "description": "Meta sintetica de calidad",
+    "summary": [
+      2,
+      1,
+      1
+    ],
+    "percent": 66.66666666666666,
+    "weeks": [
+      27,
+      28,
+      29,
+      30,
+      31
+    ]
+  },
+  "rutina": {
+    "conforming": 6,
+    "applicable": 7,
+    "nonconforming": [
+      3
+    ],
+    "total": "6",
+    "missing_countermeasures": 0,
+    "closed_day": "╱"
+  },
+  "5s": {
+    "ok": 26,
+    "applicable": 28,
+    "percent": 92.9,
+    "resolved_symbol": "✗",
+    "countermeasure_symbol": "7",
+    "closed_day": "/"
+  }
+}

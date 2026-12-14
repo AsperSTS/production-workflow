@@ -1,0 +1,4 @@
+# Los respaldos llevan datos de personas: nunca al repositorio.
+*
+!.gitignore
+!respaldar.sh

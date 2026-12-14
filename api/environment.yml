@@ -1,0 +1,17 @@
+# Entorno de desarrollo del API.
+#
+#   conda env create -f environment.yml        (o mamba env create -f environment.yml)
+#   conda activate tableros-web
+#
+# Solo conda-forge: el canal `defaults` de Anaconda tiene términos de uso
+# comerciales. Los paquetes de Python salen de requirements*.txt, que es lo
+# mismo que instalará la imagen de producción.
+name: tableros-web
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.13
+  - pip
+  - pip:
+      - -r requirements-dev.txt

@@ -1,0 +1,38 @@
+[project]
+name = "tableros-web-api"
+version = "3.0.0.dev0"
+description = "API de Production Workflow (versión web)"
+requires-python = ">=3.13"
+
+# Las dependencias viven en requirements.txt / requirements-dev.txt, fijadas a
+# versión exacta. Este archivo solo configura herramientas.
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "sin_unidad: la prueba abre sus propias unidades de trabajo",
+]
+filterwarnings = [
+    # Avisos internos del cliente de pruebas de Starlette, no de este código.
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated",
+    "ignore:The anyio.abc.BlockingPortal alias is deprecated",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+extend-exclude = ["migraciones/versions"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "B", "S"]
+ignore = [
+    "B904",  # raise ... from: el núcleo del MVP explica sus errores en el mensaje
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S608"]
+# El dominio viene del MVP casi línea por línea. Se deja como estaba para que
+# comparar con app/src/core siga siendo fácil; el código nuevo sí cumple todo.
+"tableros/core/**" = ["E741", "B905", "S112"]

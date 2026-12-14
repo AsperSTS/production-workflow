@@ -1,0 +1,35 @@
+# Base de datos de desarrollo (OrbStack o Docker):
+#
+#   docker compose up -d        levantar
+#   docker compose down         detener (los datos se conservan en el volumen)
+#
+# La imagen va fijada por versión Y por digest: si alguien reemplazara la
+# etiqueta en Docker Hub, esto no la descargaría.
+name: tableros-ma
+
+services:
+  postgres:
+    image: postgres:17.11-alpine@sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: tableros
+      # Dueño de las tablas: migraciones e importación. La aplicación NO usa
+      # este rol; usa tableros_app, que no puede modificar la bitácora.
+      POSTGRES_USER: tableros_owner
+      POSTGRES_PASSWORD: ${TABLEROS_PG_OWNER_PASSWORD:?Falta TABLEROS_PG_OWNER_PASSWORD en .env}
+      TABLEROS_PG_APP_PASSWORD: ${TABLEROS_PG_APP_PASSWORD:?Falta TABLEROS_PG_APP_PASSWORD en .env}
+      TZ: America/Mexico_City
+    ports:
+      # Solo desde la propia máquina.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - tableros-pg:/var/lib/postgresql/data
+      - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tableros_owner -d tableros"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  tableros-pg:

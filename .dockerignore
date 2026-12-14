@@ -1,0 +1,13 @@
+# Lo que no tiene que entrar en la imagen: ni datos, ni secretos, ni la caché
+# de nadie. El contexto pequeño también hace la compilación más rápida.
+**/__pycache__/
+**/.pytest_cache/
+**/.ruff_cache/
+**/node_modules/
+**/dist/
+.env
+.env.*
+!.env.example
+infra/respaldos/
+api/.venv/
+api/openapi.json

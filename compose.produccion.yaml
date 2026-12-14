@@ -1,0 +1,63 @@
+# Despliegue en el servidor de planta.
+#
+#   docker compose -f compose.produccion.yaml up -d --build
+#   docker compose -f compose.produccion.yaml logs -f api
+#   docker compose -f compose.produccion.yaml down          (los datos siguen en el volumen)
+#
+# Lo que este archivo NO hace, a propósito:
+#
+#   · No publica el puerto de Postgres. La base solo se ve desde la red
+#     interna de compose; para entrar a ella se usa `docker compose exec`.
+#   · No pone HTTPS. Delante va el proxy de la planta (IIS, nginx o el que
+#     haya), que es quien tiene el certificado del dominio interno. La API
+#     escucha en 127.0.0.1:8000 y confía en las cabeceras `X-Forwarded-*`.
+#     Sin HTTPS por delante la cookie de sesión (Secure) no viaja, y nadie
+#     puede entrar: es el fallo seguro, no un descuido.
+#   · No corre migraciones solo. Se aplican a mano antes de levantar, para que
+#     nadie descubra un cambio de esquema a media madrugada.
+name: tableros-ma-produccion
+
+services:
+  postgres:
+    image: postgres:17.11-alpine@sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73
+    restart: always
+    environment:
+      POSTGRES_DB: tableros
+      POSTGRES_USER: tableros_owner
+      POSTGRES_PASSWORD: ${TABLEROS_PG_OWNER_PASSWORD:?Falta TABLEROS_PG_OWNER_PASSWORD}
+      TABLEROS_PG_APP_PASSWORD: ${TABLEROS_PG_APP_PASSWORD:?Falta TABLEROS_PG_APP_PASSWORD}
+      TZ: America/Mexico_City
+    volumes:
+      - tableros-pg:/var/lib/postgresql/data
+      - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
+      - ./infra/respaldos:/respaldos
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tableros_owner -d tableros"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: always
+    env_file: .env
+    environment:
+      TABLEROS_ENTORNO: produccion
+      TZ: America/Mexico_City
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      # Solo la máquina: el proxy de planta es quien la expone.
+      - "127.0.0.1:8000:8000"
+    # La aplicación no escribe en disco: todo va a la base.
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  tableros-pg:

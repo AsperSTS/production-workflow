@@ -1,0 +1,28 @@
+# Dependencias de ejecución del API de Production Workflow.
+#
+# Todas fijadas a una versión exacta con al menos 7 días publicada en PyPI al
+# momento de fijarla (15-sep-2026). Un paquete comprometido suele detectarse
+# en horas; esperar una semana evita instalarlo. Al actualizar, mantener la
+# misma regla y correr `pip-audit` después.
+
+fastapi==0.141.1
+uvicorn[standard]==0.52.4
+# SQLAlchemy Core, sin ORM: la bitácora son tablas de solo anexar, no
+# entidades que se editan, y el dominio ya trae sus propias clases.
+sqlalchemy==2.0.52
+psycopg[binary]==3.3.5
+alembic==1.19.2
+pydantic==2.13.5
+pydantic-settings==2.15.0
+argon2-cffi==25.1.0
+
+# Base de zonas horarias para `zoneinfo`. Windows Server no trae la de IANA y
+# sin ella no se puede fijar la hora de la planta.
+tzdata==2026.3
+
+# Solo para importar la semilla `catalogos.xlsx` del MVP de escritorio. La
+# aplicación web no lee Excel en tiempo de ejecución.
+openpyxl==3.1.5
+
+# GHSA-5639-2j2p-m4mx: correct template rendering security issue.
+Mako==1.4.2

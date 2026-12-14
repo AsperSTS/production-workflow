@@ -1,0 +1,15 @@
+# Desarrollo y pruebas. Misma regla de versiones que requirements.txt.
+-r requirements.txt
+
+pytest==9.1.1
+httpx==0.28.1
+ruff==0.16.6
+pip-audit==2.10.1
+
+# Transitivas de pip-audit que salieron hace menos de 7 días: se fijan a la
+# versión anterior para respetar la misma regla.
+filelock==3.32.5
+platformdirs==4.11.7
+pip-api==0.0.34
+# pip-audit > requests: fixes three HTTP redirect/header handling advisories.
+urllib3==2.8.0

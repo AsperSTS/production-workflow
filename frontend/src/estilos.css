@@ -1,0 +1,178 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter/wght.css";
+
+/*
+ * Tokens de docs/REFERENCIAS_DISENO.md §4.
+ *
+ * Se borran la paleta, la escala tipográfica, los radios y las sombras que trae
+ * Tailwind: lo que no está aquí no existe, y así no aparecen «un gris más» ni
+ * «un tamaño suelto» que luego nadie sabe de dónde salieron.
+ */
+@theme {
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* Interfaz: monocromo. El color fuerte en pantalla es el dato. */
+  --color-canvas: #f5f5f4;
+  --color-surface: #ffffff;
+  --color-surface-muted: #ededec;
+  --color-fg: #14181d;
+  --color-fg-muted: #5b6472;
+  --color-line: #e4e4e7; /* solo separadores decorativos */
+  --color-line-control: #7d8591; /* límites de campos y controles: 3.73:1 */
+  --color-primary: #1f2226;
+  --color-primary-hover: #33383e;
+  --color-on-primary: #ffffff;
+  --color-ring: #0b5fa5;
+  --color-brand: #2563eb; /* acento azul de la demo */
+
+  --color-danger: #b3261e;
+  --color-danger-bg: #fbe3e1;
+  --color-warning: #8a5a00;
+  --color-warning-bg: #fdf1d6;
+  --color-success: #1e7b34;
+  --color-success-bg: #dff3e3;
+  --color-info-bg: #edeff2;
+
+  /* Datos: señalética del formato M/G-4M42, igual que app/src/ui/simbologia.py */
+  --color-m-entrenamiento: #e7ddf7;
+  --color-m-entrenamiento-borde: #8c6bc8;
+  --color-m-portavoz: #d9efdf;
+  --color-m-portavoz-borde: #3e8f58;
+  --color-m-fuera: #dce9f7;
+  --color-m-ausente: #f9d9d6;
+  --color-m-ausente-borde: #c4453c;
+  --color-m-justificada: #fbe7cc;
+  --color-m-vacaciones: #d5edea;
+  --color-m-libre: #e8eaee;
+  --color-m-prestado: #fbf0c4;
+  --color-m-prestado-borde: #b08900;
+  --color-m-no-laborable: #dee1e6;
+
+  /* Metas. El rojo es el #c62828 de docs/REFERENCIAS_DISENO.md §3 y no el
+     #d9453c del papel: con texto blanco encima, el del papel se queda en
+     4.31:1. Además cada celda lleva su símbolo, nunca solo el color. */
+  --color-meta-cumplida: #4caf62;
+  --color-meta-no-cumplida: #c62828;
+
+  /* Línea por ciclos (docs/REFERENCIAS_DISENO.md §3). La franja azul lleva
+     texto blanco: 4.61:1, por encima del mínimo. */
+  --color-ciclo: #2e75b6;
+  --color-ciclo-etiqueta: #a6b342;
+  --color-puesto-linea: #ffd24a;
+  --color-letra-linea: #c6d9a0;
+  --color-letra-linea-borde: #7e9142;
+
+  --color-nivel-0: #f4c7c3;
+  --color-nivel-1: #fbe0b8;
+  --color-nivel-2: #cfe8d5;
+  --color-nivel-3: #9fd3af;
+  --color-nivel-4: #bbd4ee;
+  --color-nivel-borde: #7a8290;
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+
+  /* 12 → 14 → 16 → 24 → 32, sin tamaños sueltos */
+  --text-display: 2rem;
+  --text-display--line-height: 2.5rem;
+  --text-display--font-weight: 600;
+  --text-title: 1.5rem;
+  --text-title--line-height: 2rem;
+  --text-title--font-weight: 600;
+  --text-subtitle: 1rem;
+  --text-subtitle--line-height: 1.5rem;
+  --text-subtitle--font-weight: 500;
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.5rem;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.25rem;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-label--font-weight: 500;
+  --text-cell: 1rem;
+  --text-cell--line-height: 1.25rem;
+  --text-cell--font-weight: 600;
+
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --radius-cell: 4px;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.06);
+  --shadow-pop: 0 8px 24px rgb(0 0 0 / 0.12);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    /* La barra de detalle vive pegada abajo: sin esto taparía el cuadrante al
+       que el teclado acaba de llevar el foco. */
+    scroll-padding-bottom: 5.5rem;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    position: relative;
+    min-height: 100dvh;
+    background-color: var(--color-canvas);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Base UI monta sus capas en un portal: el aislamiento evita que queden
+     debajo de algo con z-index de la aplicación. */
+  #raiz {
+    isolation: isolate;
+  }
+
+  /* El foco es azul y la selección es carbón: son estados distintos. */
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  /* Sin el retardo del doble toque, y sin el destello azul de Android: la
+     captura se hace a dedo sobre celdas pequeñas. */
+  button,
+  a,
+  [role="button"],
+  label,
+  select,
+  summary {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

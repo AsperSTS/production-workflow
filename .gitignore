@@ -1,0 +1,26 @@
+# OJO: el .gitignore de la raíz del repositorio ignora cualquier carpeta que
+# se llame `config/` o empiece por `data` (protege los datos del MVP). En la
+# versión web no se usan esos nombres de carpeta; si alguna vez hiciera falta,
+# habría que re-incluirla aquí con `!`.
+
+# Secretos
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Frontend
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+
+# Editores y sistema
+.DS_Store
+.vscode/
+.idea/

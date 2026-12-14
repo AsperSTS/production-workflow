@@ -1,0 +1,35 @@
+# Configuración de pnpm para el frontend (pnpm 10.34.7+). En este proyecto
+# nunca se usa npm ni npx.
+#
+# Seguridad de la cadena de suministro:
+#
+#   minimumReleaseAge   ninguna versión con menos de 7 días publicada, tampoco
+#                       las transitivas. Un paquete comprometido suele
+#                       detectarse y retirarse en horas.
+#   trustPolicy         rechaza una versión que se publicó con menos garantías
+#                       que las anteriores del mismo paquete (p. ej. sin
+#                       procedencia verificable cuando antes la tenía).
+#   strictDepBuilds     falla si una dependencia trae scripts de instalación
+#                       que no se han revisado. Ninguno corre por defecto.
+#   savePrefix ''       `pnpm add` fija la versión exacta, sin ^ ni ~.
+
+minimumReleaseAge: 10080
+trustPolicy: no-downgrade
+strictDepBuilds: true
+savePrefix: ''
+
+# Paquetes cuyos scripts de instalación se revisaron y se permiten. Vacío: no
+# hace falta ninguno (los binarios nativos de Vite y Tailwind llegan como
+# dependencias opcionales por plataforma, sin scripts).
+allowBuilds: {}
+
+# Versiones forzadas por seguridad. Quitar cada una cuando el paquete que la
+# arrastra ya traiga la corregida.
+overrides:
+  # GHSA-2883-xcg3-v3hh (alta, consumo de CPU con claves de fusión). Llega por
+  # openapi-typescript > @redocly/openapi-core; solo corre al generar tipos.
+  js-yaml: 4.3.2
+  # openapi-typescript > minimatch: recursion and expansion denial of service.
+  brace-expansion: 2.1.7
+  # Tailwind build tooling: indexed source-map offset denial of service.
+  source-map-js: 1.2.2
